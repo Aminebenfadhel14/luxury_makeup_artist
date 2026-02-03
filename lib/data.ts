@@ -176,3 +176,24 @@ export const policies = {
   travel: "Déplacement inclus dans un rayon de 20km. Au-delà, 0.50€/km supplémentaire.",
 }
 
+export const testimonials = [
+  {
+    name: "Inès B.",
+    role: "Mariée - Marrakech",
+    message:
+      "Sarra a su comprendre exactement ce que je voulais. Ma mise en beauté a tenu toute la journée malgré la chaleur et les photos sont sublimes.",
+  },
+  {
+    name: "Leïla K.",
+    role: "Shooting éditorial",
+    message:
+      "Rigueur, créativité et sens du détail. Chaque look était parfaitement adapté aux lumières du plateau. Une vraie directrice artistique.",
+  },
+  {
+    name: "Camille R.",
+    role: "Invitée de gala",
+    message:
+      "Un teint lumineux, des yeux sculptés, et surtout une écoute incroyable. J'ai reçu des compliments toute la soirée.",
+  },
+]
+

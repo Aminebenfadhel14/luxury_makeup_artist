@@ -47,8 +47,8 @@
 }
 
 @theme inline {
-  --font-sans: "Inter", "Inter Fallback";
-  --font-serif: "Cormorant Garamond", "Georgia", serif;
+  --font-sans: var(--font-manrope), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Georgia", serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -98,6 +98,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(circle at 20% 20%, color-mix(in oklch, var(--gold) 30%, transparent), transparent 22%),
+      radial-gradient(circle at 80% 0%, color-mix(in oklch, var(--accent) 20%, transparent), transparent 25%),
+      linear-gradient(145deg, color-mix(in oklch, var(--cream) 85%, transparent), color-mix(in oklch, var(--ivory) 85%, transparent));
+    background-size: 1200px 1200px, 900px 900px, cover;
   }
 
   /* Smooth scroll */

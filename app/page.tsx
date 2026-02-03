@@ -8,6 +8,8 @@ import { Soins } from "@/components/soins"
 import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
+import { Testimonials } from "@/components/testimonials"
+import { FloatingCTA } from "@/components/floating-cta"
 
 export default function Home() {
   return (
@@ -15,6 +17,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Portfolio />
+      <Testimonials />
       <Services />
       <Robes />
       <Soins />
@@ -23,6 +26,7 @@ export default function Home() {
         <Contact />
       </Suspense>
       <Footer />
+      <FloatingCTA />
     </main>
   )
 }
