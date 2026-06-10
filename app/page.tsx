@@ -2,6 +2,7 @@ import { Suspense } from "react"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { Portfolio } from "@/components/portfolio"
+import { Certifications } from "@/components/certifications"
 import { Services } from "@/components/services"
 import { Robes } from "@/components/robes"
 import { Soins } from "@/components/soins"
@@ -17,6 +18,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Portfolio />
+      <Certifications />
       <Testimonials />
       <Services />
       <Robes />

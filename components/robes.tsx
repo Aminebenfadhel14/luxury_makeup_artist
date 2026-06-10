@@ -5,13 +5,23 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import { cn } from "@/lib/utils"
 import { robes } from "@/lib/data"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { useState } from "react"
 
+const ITEMS_PER_PAGE = 8
+
 export function Robes() {
   const [selectedRobe, setSelectedRobe] = useState<string | null>(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [currentPage, setCurrentPage] = useState(1)
+
+  const totalPages = Math.ceil(robes.length / ITEMS_PER_PAGE)
+  const paginatedRobes = robes.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  )
 
   const selectedRobeData = robes.find((r) => r.id === selectedRobe)
 
@@ -61,7 +71,7 @@ export function Robes() {
 
         {/* Robes Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {robes.map((robe, index) => (
+          {paginatedRobes.map((robe, index) => (
             <Card
               key={robe.id}
               className="bg-card border-none shadow-sm hover:shadow-md transition-all duration-300 rounded-none overflow-hidden group cursor-pointer"
@@ -103,6 +113,40 @@ export function Robes() {
             </Card>
           ))}
         </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-3 mt-14">
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="w-10 h-10 flex items-center justify-center border border-border text-foreground/60 hover:text-foreground hover:border-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={cn(
+                  "w-10 h-10 flex items-center justify-center text-sm tracking-wider transition-all border",
+                  page === currentPage
+                    ? "bg-foreground text-background border-foreground"
+                    : "border-border text-foreground/60 hover:text-foreground hover:border-foreground"
+                )}
+              >
+                {page}
+              </button>
+            ))}
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="w-10 h-10 flex items-center justify-center border border-border text-foreground/60 hover:text-foreground hover:border-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
         {/* Detail Modal */}
         <Dialog open={selectedRobe !== null} onOpenChange={() => setSelectedRobe(null)}>

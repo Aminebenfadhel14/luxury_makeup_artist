@@ -221,7 +221,7 @@ export function Contact() {
                       value={formData.telephone}
                       onChange={(e) => handleChange("telephone", e.target.value)}
                       className="rounded-none border-border focus:border-foreground"
-                      placeholder="+33 6 00 00 00 00"
+                      placeholder="+216 XX XXX XXX"
                     />
                   </div>
                 </div>

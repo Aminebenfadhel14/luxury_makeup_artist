@@ -4,17 +4,22 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { soins } from "@/lib/data"
-import { Clock, Sparkles, Info } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { soins, nails } from "@/lib/data"
+import { Clock, Sparkles, Info, ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
+import { useState } from "react"
 
-const nails = [
-  { id: "nails-soft", image: "/gallery/nails-roses-soft.jpg", title: "Soft Rose Ombre" },
-  { id: "nails-pearl", image: "/gallery/nails-roses-pearl.jpg", title: "Pearl Script" },
-  { id: "nails-rouge", image: "/gallery/nails-ysl-rouge.jpg", title: "Rouge Couture" },
-]
+const NAILS_PER_PAGE = 6
 
 export function Soins() {
+  const [nailsPage, setNailsPage] = useState(1)
+  const totalNailsPages = Math.ceil(nails.length / NAILS_PER_PAGE)
+  const paginatedNails = nails.slice(
+    (nailsPage - 1) * NAILS_PER_PAGE,
+    nailsPage * NAILS_PER_PAGE
+  )
+
   return (
     <section id="soins" className="py-24 md:py-32 bg-secondary">
       <div className="container mx-auto px-6">
@@ -29,8 +34,8 @@ export function Soins() {
         </div>
 
         {/* Nails gallery */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-12">
-          {nails.map((item, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 mb-6">
+          {paginatedNails.map((item, idx) => (
             <div key={item.id} className="relative aspect-[4/5] overflow-hidden group" style={{ animationDelay: `${idx * 100}ms` }}>
               <Image
                 src={item.image}
@@ -46,6 +51,40 @@ export function Soins() {
             </div>
           ))}
         </div>
+
+        {/* Pagination nails */}
+        {totalNailsPages > 1 && (
+          <div className="flex items-center justify-center gap-3 mb-12">
+            <button
+              onClick={() => setNailsPage((p) => Math.max(1, p - 1))}
+              disabled={nailsPage === 1}
+              className="w-10 h-10 flex items-center justify-center border border-border text-foreground/60 hover:text-foreground hover:border-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            {Array.from({ length: totalNailsPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                onClick={() => setNailsPage(page)}
+                className={cn(
+                  "w-10 h-10 flex items-center justify-center text-sm tracking-wider transition-all border",
+                  page === nailsPage
+                    ? "bg-foreground text-background border-foreground"
+                    : "border-border text-foreground/60 hover:text-foreground hover:border-foreground"
+                )}
+              >
+                {page}
+              </button>
+            ))}
+            <button
+              onClick={() => setNailsPage((p) => Math.min(totalNailsPages, p + 1))}
+              disabled={nailsPage === totalNailsPages}
+              className="w-10 h-10 flex items-center justify-center border border-border text-foreground/60 hover:text-foreground hover:border-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
         {/* Soins Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
